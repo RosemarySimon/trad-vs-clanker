@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Trad vs Team Clanker</title>
+<meta name="description" content="Seven debates from The Growth Podcast with Aakash Gupta. Pick your side, then see whether the readers agree with the guests.">
+<meta property="og:title" content="Team Trad vs Team Clanker">
+<meta property="og:description" content="Seven debates from The Growth Podcast with Aakash Gupta. Pick your side, then see whether the readers agree with the guests.">
+<!-- After you publish, add your share image with its full address, e.g.:
+<meta property="og:image" content="https://YOUR-NAME.github.io/trad-vs-clanker/share.png">
+<meta name="twitter:card" content="summary_large_image"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: debate night meets field day; loud on stage, quiet everywhere else
+   IDEA: a TV debate set where the podiums sit along a tug-of-war rope: team trad (a lab and a westie) against team clanker (two robo-dogs)
+   PICTURE: full-bleed yellow stage, guests' podiums placed by their own words, a rope with a ribbon at the guests' average, a spotlight, a lower third
+   COLOUR and TYPE: set yellow, trad red vs clanker blue, ink; Big Shoulders Display + Public Sans
+   LAYOUT: title, rundown, stage, chyron, your pick, your scorecard, every answer, credits */
+:root{color-scheme:light dark;
+ --paper:light-dark(#ffffff,#151515);--ink:light-dark(#161616,#f3f1ea);--mute:light-dark(#5a5852,#a9a69d);
+ --rule:light-dark(#e3e0d8,#2c2b28);--set:#ffd23f;--floor:#f0b400;--onset:#161616;--red:#e2362b;--blue:#2341d6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.disp{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:.95}
+header{padding:clamp(28px,5vw,60px) 0 18px}
+h1{font-size:clamp(46px,8vw,96px);margin:0;text-wrap:balance}
+h1 .t{color:var(--red)}h1 .c{color:var(--blue)}
+.qnote{margin:-8px 0 16px;font-size:15px;font-weight:600;max-width:60ch}
+.kicker{margin:16px 0 0;font:800 clamp(22px,2.6vw,28px)/1.15 "Big Shoulders Display",Impact,sans-serif;max-width:40ch}
+.lede a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.lede{max-width:62ch;margin:10px 0 0;color:var(--mute);font-size:17px}
+.polar{margin-top:8px;font-size:15px}.polar b{font-weight:700}
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 10px}
+.rhead h2{font-size:clamp(26px,3vw,34px);margin:0}
+.rhead span{font-size:14px;color:var(--mute)}
+.rundown{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(min-width:1000px){.rundown{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.rundown li{display:flex}
+.rundown button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-direction:column;gap:6px;min-height:118px;padding:12px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:600;font-size:15px;line-height:1.25;transition:background .15s,transform .15s}
+.rundown button:hover{background:var(--set);color:var(--onset)}
+.rundown button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.rundown .num{font:900 34px/1 "Big Shoulders Display",Impact,sans-serif;font-variant-numeric:tabular-nums}
+.rundown .qt{flex:1}
+.rundown button[aria-current=true]{background:var(--onset);color:#fff;border-color:var(--onset);transform:translateY(-3px);box-shadow:0 4px 0 var(--set)}
+.rundown button[aria-current=true] .num{color:var(--set)}
+.rundown .mk{align-self:flex-start}
+@media(max-width:700px){.rundown{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-right:-16px}.rundown li{flex:0 0 150px;scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.rundown button{transition:none}}
+.rundown .mk{font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.set{background:var(--set);color:var(--onset);padding:clamp(22px,3.5vw,40px) 0 0}
+h2{font-size:clamp(34px,5vw,60px);margin:0 0 18px;text-wrap:balance}
+.signs{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sign{color:#fff;padding:10px 14px;max-width:47%}
+.sign b{display:block;font:900 clamp(22px,2.6vw,30px)/1 "Big Shoulders Display",sans-serif}
+.sign span{display:block;font-size:14px;margin-top:4px;opacity:.92}
+.sign.l{background:var(--red)}.sign.r{background:var(--blue)}
+.stage{position:relative;height:330px;margin-top:6px}
+.floor{position:absolute;left:-6vw;right:-6vw;bottom:0;height:46%;background:var(--floor);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
+.cline{position:absolute;left:50%;bottom:0;height:46%;border-left:2px dashed rgb(22 22 22/.35)}
+.lane{position:absolute;top:0;bottom:0;left:270px;right:270px}
+.spot{position:absolute;bottom:0;width:150px;height:100%;transform:translateX(-50%);background:linear-gradient(rgb(255 255 255/0),rgb(255 255 255/.6));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transition:left .45s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+.pod{all:unset;position:absolute;transform:translateX(-50%);cursor:pointer;display:flex;flex-direction:column;align-items:center;width:92px;z-index:2}
+.pod .plate{min-width:100%;width:max-content;max-width:130px;background:var(--onset);color:#fff;font:800 17px/1 "Big Shoulders Display",sans-serif;text-align:center;padding:7px 6px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .body{width:72%;height:var(--h);background:var(--c);border-top:5px solid rgb(255 255 255/.35)}
+.pod.back{transform:translateX(-50%) scale(.84);transform-origin:bottom center;z-index:1}
+.pod[aria-pressed=true] .plate{background:#fff;color:var(--onset);box-shadow:0 0 0 3px var(--onset)}
+.pod.you .plate{background:#fff;color:var(--onset);border:2px dashed var(--onset)}
+.pod.you .body{background:repeating-linear-gradient(45deg,#fff 0 6px,#f3f0e6 6px 12px);border:2px dashed var(--onset);border-top-width:2px}
+.ropesvg{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.rope{position:absolute;inset:0;z-index:6;pointer-events:none}
+.ribbon{position:absolute;width:30px;height:32px;transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.34,1.7,.5,1),top .8s cubic-bezier(.34,1.7,.5,1)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:6px;width:16px;height:12px;background:#fff}
+.ribbon::before{left:-1px;clip-path:polygon(0 0,100% 40%,100% 60%,0 100%)}.ribbon::after{right:-1px;clip-path:polygon(100% 0,0 40%,0 60%,100% 100%)}
+.ribbon i{position:absolute;left:11px;top:4px;width:8px;height:16px;background:var(--onset);border-radius:2px}
+.ribbon.readers::before,.ribbon.readers::after{background:var(--onset)}.ribbon.readers i{background:#fff}
+.ribbon[hidden]{display:none}
+.ribbon b{position:absolute;left:50%;transform:translateX(-50%);font:700 11px/1 "Public Sans",sans-serif;white-space:nowrap;padding:3px 5px;background:var(--onset);color:#fff}
+.ribbon.guests b{bottom:100%;margin-bottom:2px;background:#fff;color:var(--onset)}.ribbon.readers b{top:100%;margin-top:2px}
+.crowd{margin-top:12px;font-size:15px}.crowd b{font-weight:700}
+.team{position:absolute;inset:0;pointer-events:none;z-index:4}
+.dog{position:absolute;display:block;filter:drop-shadow(0 6px 4px rgb(90 60 0/.25))}
+.dog.lab{left:0;bottom:31%;width:250px;z-index:1}
+.dog.westie{left:80px;bottom:1%;width:200px;z-index:3}
+.dog.rb{right:0;bottom:31%;width:140px;z-index:1}
+.dog.rf{right:60px;bottom:1%;width:118px;z-index:3}
+.team.heave .dog{animation:heave .7s cubic-bezier(.3,1.6,.5,1)}
+.team.r.heave .dog{animation-name:heaveR}
+.ref{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;align-self:flex-end;text-align:center}
+.ref img{width:92px;height:auto;display:block}
+@keyframes heave{40%{transform:translateX(-10px) rotate(-3deg)}}
+@keyframes heaveR{40%{transform:translateX(10px) rotate(3deg)}}
+.chyron{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr)}
+.who{background:var(--onset);color:#fff;padding:16px 18px}
+.who .nm{font-size:28px;line-height:1}
+.who .tm{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;padding:2px 8px;color:#fff}
+.who p{margin:8px 0 0;font-size:14px;color:#cfccc4}
+.said{background:#fff;color:var(--onset);padding:16px 22px;font-size:clamp(19px,2.1vw,24px);line-height:1.38;font-weight:500;border-left:8px solid var(--c)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding:16px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:600 15px "Public Sans",sans-serif;color:var(--onset);background:transparent;border:2px solid var(--onset);text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--onset);color:var(--set)}
+.vote{margin-top:22px;padding:18px 0 30px;border-top:2px solid var(--onset)}
+.vote h3{font-size:30px;margin:0}
+.vote .how{margin:6px 0 12px;font-size:15px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{all:unset;cursor:pointer;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;border:2px solid var(--onset);background:#fff}
+.picks button[aria-pressed=true]{background:var(--onset);color:#fff}
+.score{margin-top:16px;font-size:15px}
+.card0{color:var(--onset);opacity:.8}
+.card1{background:#fff;border:2px solid var(--onset);padding:16px 18px;max-width:560px}
+.card1 .lbl{font-size:13px;font-weight:700;color:#5a5852}
+.card1 .ttl{font-size:clamp(32px,4.5vw,44px);margin-top:4px}
+.card1 .ln{margin:4px 0 10px}
+.card1 .row{font-size:26px;letter-spacing:3px;line-height:1}
+.card1 .kin{margin:10px 0 6px}
+.card1 .togo{margin:8px 0 12px;font-size:14px;color:#5a5852}
+.tally{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+.score .n{font:900 30px/1 "Big Shoulders Display",sans-serif;margin-right:4px}
+.score .tr{color:var(--red)}.score .cl{color:var(--blue)}
+.all{padding-top:36px;padding-bottom:10px}
+.all h3{font-size:30px;margin:0 0 16px}
+.ends{max-width:780px;font-size:14px;font-weight:700;padding-left:22px}
+.ends.top{color:var(--red);margin-bottom:6px}.ends.bot{color:var(--blue);margin-top:6px}
+.ans{display:flex;flex-direction:column;max-width:780px;position:relative;margin:16px 0}
+.ans::before,.ans::after{content:"";position:absolute;left:-7px;width:24px;height:16px}
+.ans::before{top:-15px;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ans::after{bottom:-15px;background:var(--blue);clip-path:polygon(0 0,100% 0,50% 100%)}
+.an{border-left:10px solid var(--c);padding:12px 0 12px 22px}
+.an q{display:block;margin:4px 0 6px}.an a{color:var(--mute);font-size:14px}
+footer{color:var(--mute);font-size:14px;padding:28px 0 48px;border-top:1px solid var(--rule);margin-top:34px}
+footer p{max-width:74ch}footer a{color:inherit}
+@media(max-width:700px){.chyron{grid-template-columns:1fr}.said{border-left:0;border-top:8px solid var(--c)}
+ .stage{height:330px}.lane{left:104px;right:104px}.pod{width:54px}.pod .plate{font-size:13px;padding:5px 4px 4px;max-width:96px}.spot{width:100px}
+ .dog.lab,.dog.rb{display:none}.dog.westie{left:0;width:118px}.dog.rf{right:0;width:84px}.ref img{width:62px}.sign{max-width:38%}}
+@media(prefers-reduced-motion:reduce){.spot,.ribbon{transition:none}.team.heave .dog{animation:none}}
+</style>
+</head>
+<body>
+<header class="in">
+<h1 class="disp"><span class="t">Team Trad</span> vs <span class="c">Team Clanker</span></h1>
+<p class="kicker">Few guests stand at the ends of the rope. On three questions, they all pull the same way.</p>
+<p class="lede">Seven questions that split the guests on <a class="podlink" href="https://www.news.aakashg.com/s/product-growth-podcast" target="_blank" rel="noopener">The Growth Podcast with Aakash Gupta</a>. A lab and a westie pull for the traditional side, two robo-dogs pull for the AI side, a corgi referees, and every guest’s podium stands where their own words put it. Then step up and take a side yourself.</p>
+<div class="rhead"><h2 class="disp">Seven debates</h2><span id="rprog">Pick one to start</span></div>
+<ul class="rundown" id="rundown"></ul>
+</header>
+<section class="set" aria-live="polite"><div class="in">
+<h2 class="disp" id="q"></h2>
+<p class="qnote" id="qnote" hidden></p>
+<div class="signs"><div class="sign l"><b>Team Trad</b><span id="sl"></span></div><div class="ref"><img src="art/corgi.webp" alt="A corgi referee in a holiday sweater with a whistle"><span>Ref: on the fence</span></div><div class="sign r"><b>Team Clanker</b><span id="sr"></span></div></div>
+<div class="stage" id="stage">
+ <div class="floor"></div><div class="cline"></div>
+ <div class="lane" id="lane"><div class="spot" id="spot"></div></div>
+ <svg class="ropesvg" id="ropesvg" aria-hidden="true"></svg>
+ <div class="team l" id="tt"><img class="dog lab" id="dlab" src="art/lab.webp" alt="" data-ax=".834" data-ay=".47"><img class="dog westie" id="dwes" src="art/westie.webp" alt="" data-ax=".826" data-ay=".434"></div>
+ <div class="team r" id="tc"><img class="dog rb" id="drb" src="art/robodog.webp" alt="" data-ax=".042" data-ay=".377"><img class="dog rf" id="drf" src="art/robodog.webp" alt="" data-ax=".042" data-ay=".377"></div>
+ <div class="rope"><div class="ribbon guests" id="ribbon" aria-hidden="true"><i></i><b>Guests</b></div><div class="ribbon readers" id="rribbon" aria-hidden="true" hidden><i></i><b>Readers</b></div></div>
+</div>
+<div class="chyron" id="chyron"></div>
+<div class="acts" id="acts"></div>
+<div class="vote">
+ <h3 class="disp">Where do you stand?</h3>
+ <p class="how" id="how">Pick a spot and your own podium joins the stage.</p>
+ <div class="picks" id="picks"></div>
+ <div class="crowd" id="crowd" aria-live="polite"></div>
+ <div class="polar" id="polar" aria-live="polite"></div>
+ <div class="score" id="score"></div>
+</div>
+</div></section>
+<section class="all in">
+<h3 class="disp">Every answer, trad to clanker</h3>
+<div class="ends top">Team Trad</div>
+<div class="ans" id="ans"></div>
+<div class="ends bot">Team Clanker</div>
+</section>
+<footer class="in">
+<p>Quotes come from <a href="https://www.news.aakashg.com/s/product-growth-podcast" target="_blank" rel="noopener">The Growth Podcast with Aakash Gupta</a>, using the transcripts he published on <a href="https://github.com/aakashg/growth-podcast-transcripts">GitHub</a>. Every quote matches its transcript word for word, but the transcripts are machine-generated, so check the audio before quoting anyone publicly.</p>
+<p>How guests were placed, and what an audit of every episode found: <a href="https://claude.ai/artifact/8nboV1zJmybQqUos8Sopg9">methods note</a>. The Guests ribbon and the “ends of the rope” count use all 129 guest positions found across the 166 transcripts; the podiums show a selection of quotes.</p>
+<p>Reader votes are anonymous: each browser gets a random ID so it can change its own vote, and nothing else about you is stored. “Trad” is the more traditional answer to each question and “clanker” the more AI-forward one. That’s a joke label, not a verdict on anyone. Podium placement is an editorial reading of the quoted passage, not the guest’s full view, and the ribbon sits at the guests’ average. In the OpenAI and Figma design episode, the transcript separates two speakers (A and B) but doesn’t say which is Ed Bayes and which is Gui Seiz.</p>
+</footer>
+<script>
+{
+// ---- Live votes -------------------------------------------------------------
+// Paste your Supabase project URL and publishable key (Settings > API Keys).
+// Leave them empty and the page still works, with each visitor's picks kept on their device only.
+const SUPABASE_URL='';
+const SUPABASE_KEY='';
+// -----------------------------------------------------------------------------
+// Put each question's traditional answer on the left (team trad) and its AI-forward answer on the right (team clanker)
+const FLIP=new Set(['prds','code','prototypes','taste','pm-role']);
+const D=[{"cl": "AI agents", "id": "autonomy", "q": "How much should AI run on its own?", "left": "Keep it deterministic", "right": "Let it run", "voices": [{"name": "Jack Hirsch", "pos": -1.9, "quote": "You do not want to outsource that to a non-deterministic system.", "ts": "00:57:30", "date": "2025-09-22", "ep": "The AI PM's Guide to Security - with Okta's VP of PM & AI, Jack Hirsch", "yt": "https://www.youtube.com/watch?v=4dWbwGCPjUY&t=3450s", "sub": "https://www.news.aakashg.com/p/jack-hirsch-podcast"}, {"name": "Wade Foster", "pos": -1.2, "quote": "the reason you want to run these things deterministically is that it's, Reliable. It runs the same way every single time and it's way lower cost.", "ts": "00:50:45", "date": "2026-09-24", "ep": "How to Get a ‘Transformative’ AI Fluency Rating as a PM, with Wade Foster | CEO of Zapier", "yt": "https://www.youtube.com/watch?v=WbvJMnlB6wA&t=3045s", "sub": "https://www.news.aakashg.com/p/zapier-ai-fluency-rubric-for-pms"}, {"name": "Jan Oberhauser", "pos": -0.6, "quote": "AI is amazing. It offers so many possibilities, but at the same time, it's not a solution for everything.", "ts": "00:13:32", "date": "2026-10-05", "ep": "n8n CEO: Why we aren’t dead, how to build great AI products, and what I look for in an AI PM", "yt": "https://www.youtube.com/watch?v=PkoX6R5sn8Y&t=812s", "sub": "https://www.news.aakashg.com/p/n8n-vs-claude-code"}, {"name": "Jacob Bank", "pos": 0.4, "quote": "if the ai is very good and the stakes are low do it fully autonomously", "ts": "00:05:25", "date": "2025-09-19", "ep": "How to Build AI Agents to 10x your PM Productivity with CEO of Relay.app (fmr Dir PM of Gmail)", "yt": "https://www.youtube.com/watch?v=SGUXMugyo6g&t=325s", "sub": "https://www.news.aakashg.com/p/jacob-bank-podcast"}, {"name": "Gabor Meyer", "pos": 1.2, "quote": "as long as the agent is doing something within my project folder I'm chill", "ts": "01:22:08", "date": "2026-04-30", "ep": "How to Build a Full AI Dev Team in Claude Code | Guide from Google PM Gabor Meyer", "yt": "https://www.youtube.com/watch?v=kQelqKkI-EQ&t=4928s", "sub": "https://www.news.aakashg.com/p/claude-code-dev-team"}, {"name": "Claire Vo", "pos": 1.9, "quote": "I let the AI run wild.", "ts": "01:01:38", "date": "2025-03-04", "ep": "PM is Dead. So Now What? | The Claire Vo Episode", "yt": "https://www.youtube.com/watch?v=EZQUrQzd280&t=3698s", "sub": "https://www.news.aakashg.com/p/pm-is-dead-so-now-what-the-claire"}]}, {"cl": "AI PM & evals", "id": "evals", "q": "How much eval rigor does an AI product need?", "left": "Vibe checks go a long way", "right": "Evals are the moat", "voices": [{"name": "Ankur Goyal", "pos": -1.5, "quote": "I actually think vibe checks are a form of eval", "ts": "00:02:10", "date": "2026-03-20", "ep": "Evals are the new PRD. Here is the playbook with the CEO of the leader in the space (Ankur Goyal, Founder and CEO, Braintrust)", "yt": "https://www.youtube.com/watch?v=71qvIkO9d_A&t=130s", "sub": "https://www.news.aakashg.com/p/ankur-goyal-podcast"}, {"name": "Hamel Husain", "pos": -0.4, "quote": "evals are not free. it takes a little bit of effort. And so this entire time that you're doing evals, there has to be a cost-benefit analysis", "ts": "01:05:28", "date": "2025-07-11", "ep": "The PM’s Role in AI Evals: Step-by-Step ", "yt": "https://www.youtube.com/watch?v=g_3LJ2QBOQE&t=3928s", "sub": "https://www.news.aakashg.com/p/hamel-shreya-podcast"}, {"name": "Aman Khan", "pos": 0.8, "quote": "going one step beyond that is actually being able to run evals.", "ts": "01:10:10", "date": "2025-06-15", "ep": "AI PM Crash Course 2026: Prototyping → Observability → Evals", "yt": "https://www.youtube.com/watch?v=Ej4pBDaHspk&t=4210s", "sub": "https://www.news.aakashg.com/p/aman-khan-podcast"}, {"name": "Jan Oberhauser", "pos": 1.2, "quote": "I would love if more people would actually ask for them and actually create more evals.", "ts": "01:02:25", "date": "2026-10-05", "ep": "n8n CEO: Why we aren’t dead, how to build great AI products, and what I look for in an AI PM", "yt": "https://www.youtube.com/watch?v=PkoX6R5sn8Y&t=3745s", "sub": "https://www.news.aakashg.com/p/n8n-vs-claude-code"}, {"name": "Shreya Shankar", "pos": 1.9, "quote": "I think evals are the moat for AI products and truly nothing else.", "ts": "00:46:21", "date": "2025-07-11", "ep": "The PM’s Role in AI Evals: Step-by-Step ", "yt": "https://www.youtube.com/watch?v=g_3LJ2QBOQE&t=2781s", "sub": "https://www.news.aakashg.com/p/hamel-shreya-podcast"}], "note": "Heads-up: this one is really informal vs systematic testing. Both sides build AI products."}, {"cl": "AI PM & evals", "id": "prds", "q": "Is the PRD dead?", "left": "Replaced by prototypes or evals", "right": "Still essential", "voices": [{"name": "Colin Matthews", "pos": -2, "quote": "in some ways, this honestly replaces The PRD", "ts": "00:44:49", "date": "2025-02-28", "ep": "Best AI Prototyping Tools in 2026: Lovable vs Bolt vs Replit vs v0", "yt": "https://www.youtube.com/watch?v=Gp6tMkCr_0w&t=2689s", "sub": "https://www.news.aakashg.com/p/ai-prototyping-for-pms"}, {"name": "Ed Bayes or Gui Seiz (speaker A)", "pos": -1.5, "quote": "there's this great phrase that i've heard a little bit which is like you know prototypes not prds", "ts": "00:51:18", "date": "2026-04-10", "ep": "How to Design like OpenAI and Figma", "yt": "https://www.youtube.com/watch?v=C_eXo6oCvRA&t=3078s", "sub": "https://www.news.aakashg.com/p/ed-bayes-gui-seiz-podcast"}, {"name": "Ankur Goyal", "pos": -0.9, "quote": "I think the modern PRD is an eval.", "ts": "00:07:49", "date": "2026-03-20", "ep": "Evals are the new PRD. Here is the playbook with the CEO of the leader in the space (Ankur Goyal, Founder and CEO, Braintrust)", "yt": "https://www.youtube.com/watch?v=71qvIkO9d_A&t=469s", "sub": "https://www.news.aakashg.com/p/ankur-goyal-podcast"}, {"name": "Marily Nika", "pos": 0.1, "quote": "PRD is needed for super complex stuff. It's kind of more deprecated for startups", "ts": "00:10:26", "date": "2026-01-11", "ep": "This is what a Google AI PM's Tool Stack Looks Like - Live Demo from Marily Nika", "yt": "https://www.youtube.com/watch?v=Ds7q3vGfyTg&t=626s", "sub": "https://www.news.aakashg.com/p/marily-nika-podcast"}, {"name": "Pawel Huryn", "pos": 1.1, "quote": "the first AI PRD is a tool for alignment, building alignment in the organization.", "ts": "00:12:15", "date": "2025-04-22", "ep": "Complete Course: AI Product Management", "yt": "https://www.youtube.com/watch?v=IfW1FMDkw4k&t=735s", "sub": "https://www.news.aakashg.com/p/complete-course-ai-product-management"}, {"name": "Shravan Tickoo", "pos": 1.9, "quote": "it is also a narrative setting document", "ts": "02:03:00", "date": "2024-10-26", "ep": "The Product Management Job Search in 2024: How to Win, with Shravan Tickoo, Former Byju's, Bhanzu PM Leader", "yt": "https://www.youtube.com/watch?v=dOrrxtVsbyQ&t=7380s", "sub": "https://www.news.aakashg.com/p/pm-job-search-2024"}, {"name": "Claire Vo", "pos": 0.5, "quote": "I actually think that some PMs will go that direction.", "ts": "00:17:31", "date": "2025-03-04", "ep": "PM is Dead. So Now What? | The Claire Vo Episode", "yt": "https://www.youtube.com/watch?v=EZQUrQzd280&t=1051s", "sub": "https://www.news.aakashg.com/p/pm-is-dead-so-now-what-the-claire"}]}, {"cl": "Claude Code", "id": "code", "q": "Do PMs need to learn to code?", "left": "Not anymore", "right": "Yes", "voices": [{"name": "Marily Nika", "pos": 0, "quote": "They should understand what an IDE is, what an API is. So how to productionize and why productionizing is so challenging. But you don't need to learn to code per se anymore", "ts": "00:31:32", "date": "2026-01-11", "ep": "This is what a Google AI PM's Tool Stack Looks Like - Live Demo from Marily Nika", "yt": "https://www.youtube.com/watch?v=Ds7q3vGfyTg&t=1892s", "sub": "https://www.news.aakashg.com/p/marily-nika-podcast"}, {"name": "Ed Bayes or Gui Seiz (speaker B)", "pos": -1.2, "quote": "you don't have to start with code.", "ts": "00:36:19", "date": "2026-04-10", "ep": "How to Design like OpenAI and Figma", "yt": "https://www.youtube.com/watch?v=C_eXo6oCvRA&t=2179s", "sub": "https://www.news.aakashg.com/p/ed-bayes-gui-seiz-podcast"}, {"name": "Alex Danilowicz", "pos": 0.1, "quote": "we need to know how to code less than before. Right. Because the AI can do a lot of it for us.", "ts": "00:30:23", "date": "2025-11-16", "ep": "I put the 5 best AI prototyping tools to the test with Magic Patterns CEO Alex Danilowicz", "yt": "https://www.youtube.com/watch?v=qPFRsJzb8tk&t=1823s", "sub": "https://www.news.aakashg.com/p/alex-danilowicz-podcast"}, {"name": "Claire Vo", "pos": 1.2, "quote": "You're going to need to learn to code. And I don't mean you're going to need to learn to output code in a tool. You're going to need to learn to read code.", "ts": "00:20:21", "date": "2025-03-04", "ep": "PM is Dead. So Now What? | The Claire Vo Episode", "yt": "https://www.youtube.com/watch?v=EZQUrQzd280&t=1221s", "sub": "https://www.news.aakashg.com/p/pm-is-dead-so-now-what-the-claire"}, {"name": "Jeremy Epling", "pos": 1.9, "quote": "As much as I love all the AI coding tools, I still feel like people should learn how to code.", "ts": "00:37:39", "date": "2025-05-26", "ep": "Vanta ($2.4B) CPO: \"My Whole Org has v0 Licenses\"", "yt": "https://www.youtube.com/watch?v=o-eelkFXF-w&t=2259s", "sub": "https://www.news.aakashg.com/p/jeremy-epling-podcast"}]}, {"cl": "Design & UX", "id": "prototypes", "q": "Who should build the prototype?", "left": "PMs, without a designer", "right": "Designers who code", "voices": [{"name": "Colin Matthews", "pos": -1.8, "quote": "one is honestly as a Figma replacement", "ts": "00:31:49", "date": "2025-02-28", "ep": "Best AI Prototyping Tools in 2026: Lovable vs Bolt vs Replit vs v0", "yt": "https://www.youtube.com/watch?v=Gp6tMkCr_0w&t=1909s", "sub": "https://www.news.aakashg.com/p/ai-prototyping-for-pms"}, {"name": "Eric Simons (Bolt CEO)", "pos": -1.2, "quote": "They're not just some static thing that you're clicking through in Figma or whatever, but it's a real thing you put in someone's hand", "ts": "01:06:28", "date": "2025-03-25", "ep": "Bolt Tutorial from the CEO: We Live Build a Remote Job board", "yt": "https://www.youtube.com/watch?v=FE20SlPGSMw&t=3988s", "sub": "https://www.news.aakashg.com/p/bolt-tutorial-from-the-ceo-we-live"}, {"name": "Dan Olsen", "pos": 1.3, "quote": "you know who's better at creating these prototypes than a PM? A designer who's really good at vibe coding.", "ts": "00:34:31", "date": "2025-06-20", "ep": "The Lean Product Playbook 10 Years Later: Product Management in the Age of AI ", "yt": "https://www.youtube.com/watch?v=sl7r3wsoVGY&t=2071s", "sub": "https://www.news.aakashg.com/p/dan-olsen-podcast"}, {"name": "Ed Bayes or Gui Seiz (speaker A)", "pos": 1.9, "quote": "it just opens up the opportunity for, designers to hop in and ship PRs", "ts": "00:04:48", "date": "2026-04-10", "ep": "How to Design like OpenAI and Figma", "yt": "https://www.youtube.com/watch?v=C_eXo6oCvRA&t=288s", "sub": "https://www.news.aakashg.com/p/ed-bayes-gui-seiz-podcast"}], "note": "Heads-up: this one is really PM vs designer. Both sides use AI tools."}, {"cl": "Design & UX", "id": "taste", "q": "Is taste a lasting human advantage?", "left": "AI will catch up", "right": "Taste stays human", "voices": [{"name": "Julie Zhuo", "pos": -1.6, "quote": "I should assume that at the rate of change, one day AI will have better taste than me.", "ts": "01:06:53", "date": "2025-09-01", "ep": "AI Product Leadership Masterclass: The Makings of a Manager (With Author of the Book)", "yt": "https://www.youtube.com/watch?v=1UAwtKjgO9Y&t=4013s", "sub": "https://www.news.aakashg.com/p/julie-zhuo-podcast"}, {"name": "Meng To", "pos": -0.5, "quote": "utilizing that last eight percent of a human taste to orchestrate all the tasks", "ts": "01:09:14", "date": "2026-07-09", "ep": "The PM's Guide to AI Design that isn't Slop", "yt": "https://www.youtube.com/watch?v=tTTG1Nn-kkw&t=4154s", "sub": "https://www.news.aakashg.com/p/pm-guide-ai-design"}, {"name": "Wade Foster", "pos": 0.9, "quote": "a lot of people call it taste, judgment, like whatever, you know, whatever term we're calling it these days really does matter.", "ts": "00:23:47", "date": "2026-09-24", "ep": "How to Get a ‘Transformative’ AI Fluency Rating as a PM, with Wade Foster | CEO of Zapier", "yt": "https://www.youtube.com/watch?v=WbvJMnlB6wA&t=1427s", "sub": "https://www.news.aakashg.com/p/zapier-ai-fluency-rubric-for-pms"}, {"name": "Dave Killeen", "pos": 1.4, "quote": "I think with AI, it's all about the taste, right?", "ts": "00:17:31", "date": "2026-03-11", "ep": "This CPO Uses Claude Code to Run his Entire Work Life | Dave Killeen, Field CPO @ Pendo", "yt": "https://www.youtube.com/watch?v=0v8U-0aSb-g&t=1051s", "sub": "https://www.news.aakashg.com/p/dave-killeen-podcast"}, {"name": "Ravi Mehta", "pos": 2, "quote": "the area where I don't think it's going to meaningfully change things is the taste and the thoughtfulness", "ts": "01:11:04", "date": "2024-09-06", "ep": "Write a Great Product Strategy: Lessons from Ravi Mehta | Former CPO at Tinder, Director at Meta, VP at TripAdvisor", "yt": "https://www.youtube.com/watch?v=YcnQ4IgdfP8&t=4264s", "sub": "https://www.news.aakashg.com/p/master-product-strategy"}]}, {"cl": "PM careers", "id": "pm-role", "q": "Is the PM role dying?", "left": "It's ending or merging", "right": "PMs will thrive", "voices": [{"name": "Abishek Viswanathan", "pos": -2, "quote": "the way that we think about product management right now is going to be dead in five years from now", "ts": "00:00:02", "date": "2025-02-18", "ep": "“Product Management isn’t going to exist in 5 years” - 2x CPO", "yt": "https://www.youtube.com/watch?v=7GjmKb8_3To&t=2s", "sub": "https://www.news.aakashg.com/p/pm-isnt-going-to-exist"}, {"name": "Claire Vo", "pos": -1.4, "quote": "maybe TLDR role is going to collapse. You're going to have to be much more broad based.", "ts": "00:45:45", "date": "2025-03-04", "ep": "PM is Dead. So Now What? | The Claire Vo Episode", "yt": "https://www.youtube.com/watch?v=EZQUrQzd280&t=2745s", "sub": "https://www.news.aakashg.com/p/pm-is-dead-so-now-what-the-claire"}, {"name": "Hannah Stulberg", "pos": -0.7, "quote": "engineers are building products and maybe even like deploying them Without a PM, designers are prototyping and building product.", "ts": "00:02:19", "date": "2026-04-07", "ep": "How to build a Team OS in Claude Code with Hannah Stulberg, PM @ DoorDash", "yt": "https://www.youtube.com/watch?v=0UArKLQ6bXA&t=139s", "sub": "https://www.news.aakashg.com/p/claude-code-team-os"}, {"name": "Marily Nika", "pos": 0.4, "quote": "Who is going to replace PMs is people using these tools when you're not.", "ts": "00:20:22", "date": "2026-01-11", "ep": "This is what a Google AI PM's Tool Stack Looks Like - Live Demo from Marily Nika", "yt": "https://www.youtube.com/watch?v=Ds7q3vGfyTg&t=1222s", "sub": "https://www.news.aakashg.com/p/marily-nika-podcast"}, {"name": "Ed Bayes or Gui Seiz (speaker A)", "pos": 1.2, "quote": "I would actually kind of look more to the past than the future on this point.", "ts": "00:47:33", "date": "2026-04-10", "ep": "How to Design like OpenAI and Figma", "yt": "https://www.youtube.com/watch?v=C_eXo6oCvRA&t=2853s", "sub": "https://www.news.aakashg.com/p/ed-bayes-gui-seiz-podcast"}, {"name": "Satish Mummareddy", "pos": 2, "quote": "I'm coming to the opposite conclusion. So I think PMs are going to thrive in the next decade.", "ts": "01:04:34", "date": "2025-03-14", "ep": "This PM Went From $50k to $750k/Year - Here's How", "yt": "https://www.youtube.com/watch?v=ODpFomsUb_s&t=3874s", "sub": "https://www.news.aakashg.com/p/this-pm-went-from-50k-to-750kyear"}]}].map(t=>FLIP.has(t.id)?{...t,left:t.right,right:t.left,voices:t.voices.map(v=>({...v,pos:-v.pos}))}:t);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AUDIT={"autonomy": {"n": 21, "mean": -0.54, "ends": 1}, "evals": {"n": 15, "mean": 0.62, "ends": 1}, "prds": {"n": 39, "mean": -0.14, "ends": 4}, "code": {"n": 15, "mean": -0.32, "ends": 0}, "prototypes": {"n": 19, "mean": 0.14, "ends": 1}, "taste": {"n": 10, "mean": -0.9, "ends": 2}, "pm-role": {"n": 10, "mean": -0.02, "ends": 1}}; // all guest positions found in 166 transcripts (see methods note)
+const MEM={};const store={get(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}return k in MEM?MEM[k]:null},set(k,v){if(v==='')delete MEM[k];else MEM[k]=v;try{v===''?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const LIVE=!!(SUPABASE_URL&&SUPABASE_KEY);
+let TOTALS={},liveErr=false;
+function voterId(){let v=store.get('tvc-voter');if(!v){v=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));store.set('tvc-voter',v)}return v}
+async function rpc(fn,body){
+ const h={'apikey':SUPABASE_KEY,'Content-Type':'application/json'};
+ if(SUPABASE_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SUPABASE_KEY; // older anon keys are JWTs; new publishable keys go in apikey only
+ const r=await fetch(SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(body||{})});
+ if(!r.ok)throw new Error(fn+' '+r.status);
+ const txt=await r.text();return txt?JSON.parse(txt):null;
+}
+async function loadTotals(){
+ if(!LIVE)return;
+ try{const rows=await rpc('vote_totals');TOTALS={};for(const r of rows||[])TOTALS[r.question_id]=r;liveErr=false}catch(e){liveErr=true}
+ crowd(D[cur]);
+}
+async function sendVote(t,p){
+ if(!LIVE)return;
+ try{await rpc('cast_vote',{q:t.id,p:p===''?null:+p,voter:voterId()});liveErr=false}catch(e){liveErr=true}
+ loadTotals();
+}
+function polar(t,x){
+ const A=AUDIT[t.id],g=A.n,ge=A.ends,gp=Math.round(ge/g*100);
+ let h=`<b>Who’s at the ends of the rope?</b> Guests: ${ge} of ${g} (${gp}%) across every episode, not just the ones on stage.`;
+ if(x&&+x.votes&&x.full_trad!==undefined){const n=+x.votes,rp=Math.round((+x.full_trad+ +x.full_clanker)/n*100);
+  const verdict=n<10?'Too few votes to call yet.':rp>gp+10?'The readers are more polarized than the guests on this one.':rp<gp-10?'The readers are less polarized than the guests on this one.':'Readers and guests are about equally split.';
+  h+=` Readers: ${rp}% picked Full trad or Full clanker. ${verdict}`}
+ else if(LIVE)h+=' Vote to see whether the readers polarize more than the guests.';
+ $('polar').innerHTML=h;
+}
+function crowd(t){
+ const el=$('crowd'),rr=$('rribbon'),x=TOTALS[t.id];RIB.r=null;polar(t,x);
+ if(!LIVE){el.textContent='';rr.hidden=true;$('how').textContent='Pick a spot and your own podium joins the stage. Your picks are saved on this device.';return}
+ $('how').textContent='Pick a spot and your own podium joins the stage. Your vote is added to the readers’ count, and you can change it anytime.';
+ if(liveErr&&!x){el.textContent='Live votes can’t load right now. Your pick is saved on this device and will count once they’re back.';rr.hidden=true;return}
+ if(!x||!+x.votes){el.innerHTML='<b>No reader votes yet.</b> Yours will be the first.';rr.hidden=true;return}
+ const n=+x.votes,pc=k=>Math.round(+x[k]/n*100);
+ el.innerHTML=`<b>Readers so far:</b> ${pc('trad')}% trad, ${pc('clanker')}% clanker, ${pc('fence')}% on the fence (${n.toLocaleString()} vote${n>1?'s':''}).`;
+ rr.hidden=false;RIB.r=+x.avg_pos;drawRope();
+}
+setInterval(()=>{if(document.visibilityState==='visible')loadTotals()},30000);
+const col=p=>`color-mix(in srgb, var(--red) ${Math.round((2-p)/4*100)}%, var(--blue))`;
+const team=p=>p<-0.15?['Team Trad','var(--red)']:p>0.15?['Team Clanker','var(--blue)']:['On the fence','#6d6a64'];
+const last=n=>n.includes(' or ')?('Bayes/Seiz '+(n.includes('speaker B')?'B':'A')):n.replace(/\s*\(.*\)/,'').split(' ').slice(-1)[0];
+const month=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+const ts=t=>t.replace(/^00:/,'');
+const INK='#161616';
+let cur=0,sel=0;
+$('rundown').innerHTML=D.map((t,i)=>`<li><button type="button" data-i="${i}"><span class="num">${i+1}</span><span class="qt">${esc(t.q)}</span><span class="mk" id="mk${i}" hidden></span></button></li>`).join('');
+const PICKS=[[-2,'Full trad'],[-1,'Lean trad'],[0,'On the fence'],[1,'Lean clanker'],[2,'Full clanker']];
+$('picks').innerHTML=PICKS.map(([p,l])=>`<button type="button" data-p="${p}">${l}</button>`).join('')+`<button type="button" data-p="">Clear</button>`;
+const mine=t=>{const v=store.get('tvc-'+t.id);return v===null||v===''?null:+v};
+function chyron(v,isYou){
+ const [tn,tc]=team(v.pos);
+ $('chyron').innerHTML=`<div class="who"><div class="disp nm">${esc(v.name)}</div><span class="tm" style="background:${tc}">${tn}</span><p>${isYou?'Your pick for this question':esc(v.ep)+', '+month(v.date)}</p></div><div class="said" style="--c:${col(v.pos)}">${isYou?esc(PICKS.find(x=>x[0]===v.pos)[1])+'. You’re standing next to '+esc(nearest(v.pos))+'.':'“'+esc(v.quote)+'”'}</div>`;
+ $('acts').innerHTML=isYou?'':`<a class="btn solid" href="${esc(v.yt)}" target="_blank" rel="noopener">Play from ${ts(v.ts)}</a><a class="btn" href="${esc(v.sub)}" target="_blank" rel="noopener">Open the episode</a><button class="btn" type="button" id="cp">Copy quote</button>`;
+ if(!isYou)$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(`“${v.quote}” (${v.name}, The Growth Podcast with Aakash Gupta, ${ts(v.ts)}) ${v.yt}`);$('cp').textContent='Quote copied'}catch(e){$('cp').textContent='Copying isn’t allowed here'}};
+ $('spot').style.left=((v.pos+2)/4*100)+'%';
+}
+function nearest(p){const t=D[cur];return t.voices.reduce((a,v)=>Math.abs(v.pos-p)<Math.abs(a.pos-p)?v:a).name}
+let RIB={g:0,r:null};
+function mouth(id){const e=$(id);if(!e||getComputedStyle(e).display==='none')return null;const st=$('stage').getBoundingClientRect(),r=e.getBoundingClientRect();
+ const ax=+e.dataset.ax;
+ const h=e.tagName==='IMG'?r.height:r.height;return [r.left-st.left+ax*r.width,r.top-st.top+(+e.dataset.ay)*h]}
+function lanePos(p){const st=$('stage').getBoundingClientRect(),l=$('lane').getBoundingClientRect();return l.left-st.left+(p+2)/4*l.width}
+function drawRope(){
+ const pts=['dlab','dwes','drf','drb'].map(mouth).filter(Boolean);if(pts.length<2)return;
+ const d='M'+pts.map(p=>p.map(n=>n.toFixed(1)).join(' ')).join(' L');
+ $('ropesvg').innerHTML=`<path d="${d}" fill="none" stroke="rgb(0 0 0/.18)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="${d}" fill="none" stroke="#fbf7ef" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#d1322a" stroke-width="10" stroke-dasharray="9 9" stroke-linejoin="round"/>`;
+ const a=mouth('dwes'),b=mouth('drf');
+ const place=(el,p)=>{if(p===null)return;let x=lanePos(p);x=Math.max(a[0]+16,Math.min(b[0]-16,x));const y=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);el.style.left=x+'px';el.style.top=y+'px'};
+ place($('ribbon'),RIB.g);place($('rribbon'),RIB.r);
+}
+function rope(t){
+ const m=AUDIT[t.id].mean;
+ RIB.g=m;drawRope();
+ for(const id of ['tt','tc']){const e=$(id);e.classList.remove('heave');void e.offsetWidth;if((id==='tt')===(m<0))e.classList.add('heave')}
+}
+function persona(ms){
+ const n=ms.length,avg=ms.reduce((a,b)=>a+b,0)/n,fe=ms.filter(m=>m===0).length,fT=ms.filter(m=>m===-2).length,fC=ms.filter(m=>m===2).length;
+ if(fe>=Math.ceil(n/2))return['Professional Fence-Sitter','⚖️','You weigh both sides, like the corgi ref.'];
+ if(fT>=2&&fC>=2)return['Chaos Agent','🌀','All in, on both teams.'];
+ if(avg<=-1.2)return['Card-Carrying Trad','🐕','You trust the old ways.'];
+ if(avg<-0.3)return['Pragmatic Trad','🐕','Traditional, with an open mind.'];
+ if(avg>=1.2)return['Card-Carrying Clanker','🤖','You’re ready to let the machines run.'];
+ if(avg>0.3)return['Pragmatic Clanker','🤖','AI-forward, with a seatbelt on.'];
+ return['Professional Fence-Sitter','⚖️','You weigh both sides, like the corgi ref.'];
+}
+function kindred(){
+ const sc={};
+ D.forEach(t=>{const m=mine(t);if(m===null)return;t.voices.forEach(v=>{sc[v.name]=(sc[v.name]||0)+1-Math.abs(v.pos-m)/4})});
+ let best=null;for(const k in sc)if(!best||sc[k]>sc[best])best=k;
+ return best&&best.replace(' or ',' and ');
+}
+function score(){
+ let tr=0,cl=0,fe=0;const ms=[];
+ D.forEach((t,i)=>{const m=mine(t),mk=$('mk'+i);if(m===null){mk.hidden=true;return}mk.hidden=false;ms.push(m);
+  if(m<0){tr++;mk.textContent='Trad';mk.style.background='var(--red)'}else if(m>0){cl++;mk.textContent='Clanker';mk.style.background='var(--blue)'}else{fe++;mk.textContent='Fence';mk.style.background='#6d6a64'}});
+ const left=D.length-ms.length;
+ $('rprog').textContent=ms.length?(left?`${ms.length} of ${D.length} answered`:'All seven answered'):'Pick one to start';
+ const counts=`<div class="tally"><span><span class="n tr">${tr}</span>Trad</span><span><span class="n cl">${cl}</span>Clanker</span><span><span class="n">${fe}</span>On the fence</span></div>`;
+ if(!ms.length){$('score').innerHTML=`<div class="card0">Pick a spot on any question to start your scorecard.</div>`;return}
+ const [title,icon,line]=persona(ms),k=kindred();
+ const row=D.map(t=>{const m=mine(t);return m===null?'⬜':m<0?'🟥':m>0?'🟦':'🟪'}).join('');
+ $('score').innerHTML=`<div class="card1"><div class="lbl">${left?'Your scorecard so far':'Your scorecard'}</div><div class="ttl disp">${icon} ${esc(title)}</div><p class="ln">${esc(line)}</p><div class="row" aria-label="Your picks, question by question">${row}</div>${k?`<p class="kin">You stand closest to <b>${esc(k)}</b>.</p>`:''}${counts}<p class="togo">${left?left+' question'+(left>1?'s':'')+' to go. Finish all seven for your final title.':'Card complete.'}</p><div class="acts2"><button class="btn solid" type="button" id="share">Share my result</button></div></div>`;
+ const s=$('share');s.onclick=async()=>{
+  const url=location.protocol==='https:'&&!/claude/.test(location.hostname)?location.href.split('#')[0]:'';
+  const text=`I’m a ${title} ${icon} on Team Trad vs Team Clanker\n${row}\n${k?'I stand closest to '+k+'. ':''}Where do you stand?`;
+  try{if(navigator.share&&url){await navigator.share({title:'Team Trad vs Team Clanker',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+(url?'\n'+url:''));s.textContent='Copied, ready to paste'}catch(e){s.textContent='Copying isn’t allowed here'}};
+}
+function render(){
+ const t=D[cur],vs=[...t.voices].sort((a,b)=>a.pos-b.pos),m0=mine(t);
+ document.querySelectorAll('#rundown button').forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur&&innerWidth<700)b.parentElement.scrollIntoView({block:'nearest',inline:'nearest'})});
+ $('q').textContent=t.q;$('qnote').hidden=!t.note;$('qnote').textContent=t.note||'';$('sl').textContent=t.left;$('sr').textContent=t.right;
+ document.querySelectorAll('#picks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p!==''&&m0!==null&&+b.dataset.p===m0));
+ const lane=$('lane');lane.querySelectorAll('.pod').forEach(e=>e.remove());
+ const all=vs.map(v=>({v,you:false}));
+ if(m0!==null)all.push({v:{name:'You',pos:m0},you:true});
+ all.sort((a,b)=>a.v.pos-b.v.pos);
+ all.forEach(({v,you},k)=>{
+  const narrow=innerWidth<700,row=k%(narrow?3:2),back=row>0,b=document.createElement('button');
+  b.className='pod'+(back?' back':'')+(you?' you':'');b.type='button';
+  b.style.left=((v.pos+2)/4*100)+'%';b.style.bottom=(narrow?[8,24,40]:[14,40])[row]+'%';b.style.zIndex=5-row;
+  b.style.setProperty('--c',col(v.pos));b.style.setProperty('--h',(narrow?[48,40,34]:[70,60])[row]+'px');
+  b.setAttribute('aria-label',you?'Your podium':`${v.name}: ${v.quote}`);
+  b.setAttribute('aria-pressed',you?sel==='you':t.voices.indexOf(v)===sel);
+  b.innerHTML=`<span class="plate">${you?'You':esc(last(v.name))}</span><span class="body"></span>`;
+  b.onclick=()=>{sel=you?'you':t.voices.indexOf(v);lane.querySelectorAll('.pod').forEach(p=>p.setAttribute('aria-pressed',p===b));chyron(v,you)};
+  lane.append(b);
+ });
+ if(sel==='you'&&m0!==null)chyron({name:'You',pos:m0},true);else{if(sel==='you')sel=0;chyron(t.voices[sel],false)}
+ rope(t);score();crowd(t);
+ $('ans').innerHTML=vs.map(v=>`<div class="an" style="--c:${col(v.pos)}"><b>${esc(v.name)}</b>, ${team(v.pos)[0]}<q>${esc(v.quote)}</q><a href="${esc(v.yt)}" target="_blank" rel="noopener">${esc(v.ep)}, at ${ts(v.ts)}</a></div>`).join('');
+}
+function go(){const i=D.findIndex(t=>'#'+t.id===location.hash);cur=i<0?0:i;sel=0;render()}
+$('rundown').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=D[+b.dataset.i].id};
+$('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=D[cur];store.set('tvc-'+t.id,b.dataset.p);sel=b.dataset.p===''?0:'you';render();sendVote(t,b.dataset.p)};
+loadTotals();new ResizeObserver(drawRope).observe($('stage'));document.querySelectorAll('img.dog').forEach(i=>i.complete||i.addEventListener('load',drawRope));addEventListener('hashchange',go);let rw=innerWidth<700;addEventListener('resize',()=>{if((innerWidth<700)!==rw){rw=!rw;render()}});go();
+}
+</script>
+</body>
+</html>
