@@ -59,6 +59,15 @@ h2{font-size:clamp(34px,5vw,60px);margin:0 0 18px;text-wrap:balance}
 .sign b{display:block;font:900 clamp(22px,2.6vw,30px)/1 "Big Shoulders Display",sans-serif}
 .sign span{display:block;font-size:14px;margin-top:4px;opacity:.92}
 .sign.l{background:var(--red)}.sign.r{background:var(--blue)}
+/* Easter egg: the signs looked like buttons (thanks, Akshat), so now they are. A click is a cheer, not a vote. */
+button.sign{border:0;font:inherit;text-align:left;cursor:pointer;transition:transform .12s}
+@media(hover:hover){button.sign:hover{transform:translateY(-2px) rotate(var(--tilt))}}button.sign:active{transform:translateY(2px) scale(.97)}
+.sign.l{--tilt:-1.5deg}.sign.r{--tilt:1.5deg}
+.bubble{position:absolute;z-index:7;width:max-content;max-width:200px;padding:7px 11px;font:700 15px/1.25 "Public Sans",sans-serif;background:#fff;color:var(--onset);border:2px solid var(--onset);box-shadow:3px 3px 0 var(--onset);opacity:0;transform:translate(-50%,-100%) scale(.5);transform-origin:var(--tx,50%) 100%;transition:opacity .15s,transform .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.bubble.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.bubble::after{content:"";position:absolute;top:100%;left:var(--tx,50%);margin-left:-8px;margin-top:2px;width:16px;height:var(--tl,13px);background:var(--onset);clip-path:polygon(0 0,100% 0,50% 100%)}
+.bubble.r{background:var(--blue);color:#fff;font:800 18px/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:700px){.bubble{max-width:150px;font-size:13px}.bubble.r{font-size:16px}}
 .stage{position:relative;height:330px;margin-top:6px}
 .floor{position:absolute;left:-6vw;right:-6vw;bottom:0;height:46%;background:var(--floor);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
 .cline{position:absolute;left:50%;bottom:0;height:46%;border-left:2px dashed rgb(22 22 22/.35)}
@@ -103,12 +112,20 @@ h2{font-size:clamp(34px,5vw,60px);margin:0 0 18px;text-wrap:balance}
 .acts{display:flex;flex-wrap:wrap;gap:10px;padding:16px 0 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:600 15px "Public Sans",sans-serif;color:var(--onset);background:transparent;border:2px solid var(--onset);text-decoration:none;cursor:pointer}
 .btn.solid{background:var(--onset);color:var(--set)}
-.vote{margin-top:22px;padding:18px 0 30px;border-top:2px solid var(--onset)}
+.vote{scroll-margin-top:16px;margin-top:22px;padding:18px 0 30px;border-top:2px solid var(--onset)}
 .vote h3{font-size:30px;margin:0}
 .vote .how{margin:6px 0 12px;font-size:15px}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
 .picks button{all:unset;cursor:pointer;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;border:2px solid var(--onset);background:#fff}
-.picks button[aria-pressed=true]{background:var(--onset);color:#fff}
+.picks button{--tint:#e9e6de;transition:transform .12s,box-shadow .12s,background-color .12s}
+.picks button[data-p="-2"]{--tint:color-mix(in srgb,var(--red) 30%,#fff)}.picks button[data-p="-1"]{--tint:color-mix(in srgb,var(--red) 16%,#fff)}
+.picks button[data-p="1"]{--tint:color-mix(in srgb,var(--blue) 16%,#fff)}.picks button[data-p="2"]{--tint:color-mix(in srgb,var(--blue) 30%,#fff)}
+@media(hover:hover){.picks button:hover{background:var(--tint);transform:translateY(-3px);box-shadow:3px 3px 0 var(--onset)}}
+.picks button:focus-visible{background:var(--tint)}
+.picks button:active{transform:translateY(1px);box-shadow:none}
+.picks button[aria-pressed=true]{background:var(--onset);color:#fff;box-shadow:none}
+.picks.nudge button{animation:nudge .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*70ms) both}
+@keyframes nudge{40%{transform:translateY(-8px);background:var(--tint)}}
 .score{margin-top:16px;font-size:15px}
 .card0{color:var(--onset);opacity:.8}
 .card1{background:#fff;border:2px solid var(--onset);padding:16px 18px;max-width:560px}
@@ -136,7 +153,7 @@ footer p{max-width:74ch}footer a{color:inherit}
 @media(max-width:700px){.chyron{grid-template-columns:1fr}.said{border-left:0;border-top:8px solid var(--c)}
  .stage{height:330px}.lane{left:104px;right:104px}.pod{width:54px}.pod .plate{font-size:13px;padding:5px 4px 4px;max-width:96px}.spot{width:100px}
  .dog.lab,.dog.rb{display:none}.dog.westie{left:0;width:118px}.dog.rf{right:0;width:84px}.ref img{width:62px}.sign{max-width:38%}}
-@media(prefers-reduced-motion:reduce){.spot,.ribbon{transition:none}.team.heave .dog{animation:none}}
+@media(prefers-reduced-motion:reduce){.spot,.ribbon,button.sign,.picks button{transition:none}.team.heave .dog,.picks.nudge button{animation:none}.bubble{transition:none}.picks button:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -150,18 +167,19 @@ footer p{max-width:74ch}footer a{color:inherit}
 <section class="set" aria-live="polite"><div class="in">
 <h2 class="disp" id="q"></h2>
 <p class="qnote" id="qnote" hidden></p>
-<div class="signs"><div class="sign l"><b>Team Trad</b><span id="sl"></span></div><div class="ref"><img src="art/corgi.webp" alt="A corgi referee in a holiday sweater with a whistle"><span>Ref: on the fence</span></div><div class="sign r"><b>Team Clanker</b><span id="sr"></span></div></div>
+<div class="signs"><button type="button" class="sign l" id="cheerl"><b>Team Trad</b><span id="sl"></span></button><div class="ref"><img src="art/corgi.webp" alt="A corgi referee in a holiday sweater with a whistle"><span>Ref: on the fence</span></div><button type="button" class="sign r" id="cheerr"><b>Team Clanker</b><span id="sr"></span></button></div>
 <div class="stage" id="stage">
  <div class="floor"></div><div class="cline"></div>
  <div class="lane" id="lane"><div class="spot" id="spot"></div></div>
  <svg class="ropesvg" id="ropesvg" aria-hidden="true"></svg>
  <div class="team l" id="tt"><img class="dog lab" id="dlab" src="art/lab.webp" alt="" data-ax=".834" data-ay=".47"><img class="dog westie" id="dwes" src="art/westie.webp" alt="" data-ax=".826" data-ay=".434"></div>
  <div class="team r" id="tc"><img class="dog rb" id="drb" src="art/robodog.webp" alt="" data-ax=".042" data-ay=".377"><img class="dog rf" id="drf" src="art/robodog.webp" alt="" data-ax=".042" data-ay=".377"></div>
+ <div class="bubble l" id="bl" aria-live="polite"></div><div class="bubble r" id="br" aria-live="polite"></div>
  <div class="rope"><div class="ribbon guests" id="ribbon" aria-hidden="true"><i></i><b>Guests</b></div><div class="ribbon readers" id="rribbon" aria-hidden="true" hidden><i></i><b>Readers</b></div></div>
 </div>
 <div class="chyron" id="chyron"></div>
 <div class="acts" id="acts"></div>
-<div class="vote">
+<div class="vote" id="vote">
  <h3 class="disp">Where do you stand?</h3>
  <p class="how" id="how">Pick a spot and your own podium joins the stage.</p>
  <div class="picks" id="picks"></div>
@@ -245,7 +263,7 @@ const INK='#161616';
 let cur=0,sel=0;
 $('rundown').innerHTML=D.map((t,i)=>`<li><button type="button" data-i="${i}"><span class="num">${i+1}</span><span class="qt">${esc(t.q)}</span><span class="mk" id="mk${i}" hidden></span></button></li>`).join('');
 const PICKS=[[-2,'Full trad'],[-1,'Lean trad'],[0,'On the fence'],[1,'Lean clanker'],[2,'Full clanker']];
-$('picks').innerHTML=PICKS.map(([p,l])=>`<button type="button" data-p="${p}">${l}</button>`).join('')+`<button type="button" data-p="">Clear</button>`;
+$('picks').innerHTML=PICKS.map(([p,l],i)=>`<button type="button" data-p="${p}" style="--i:${i}">${l}</button>`).join('')+`<button type="button" data-p="">Clear</button>`;
 const mine=t=>{const v=store.get('tvc-'+t.id);return v===null||v===''?null:+v};
 function chyron(v,isYou){
  const [tn,tc]=team(v.pos);
@@ -255,7 +273,7 @@ function chyron(v,isYou){
  $('spot').style.left=((v.pos+2)/4*100)+'%';
 }
 function nearest(p){const t=D[cur];return t.voices.reduce((a,v)=>Math.abs(v.pos-p)<Math.abs(a.pos-p)?v:a).name}
-let RIB={g:0,r:null};
+let RIB={g:0,r:null,y:0};
 function mouth(id){const e=$(id);if(!e||getComputedStyle(e).display==='none')return null;const st=$('stage').getBoundingClientRect(),r=e.getBoundingClientRect();
  const ax=+e.dataset.ax;
  const h=e.tagName==='IMG'?r.height:r.height;return [r.left-st.left+ax*r.width,r.top-st.top+(+e.dataset.ay)*h]}
@@ -266,7 +284,7 @@ function drawRope(){
  $('ropesvg').innerHTML=`<path d="${d}" fill="none" stroke="rgb(0 0 0/.18)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="${d}" fill="none" stroke="#fbf7ef" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#d1322a" stroke-width="10" stroke-dasharray="9 9" stroke-linejoin="round"/>`;
  const a=mouth('dwes'),b=mouth('drf');
  const place=(el,p)=>{if(p===null)return;let x=lanePos(p);x=Math.max(a[0]+16,Math.min(b[0]-16,x));const y=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);el.style.left=x+'px';el.style.top=y+'px'};
- place($('ribbon'),RIB.g);place($('rribbon'),RIB.r);
+ place($('ribbon'),RIB.g+RIB.y);place($('rribbon'),RIB.r);
 }
 function rope(t){
  const m=AUDIT[t.id].mean;
@@ -331,6 +349,39 @@ function render(){
  $('ans').innerHTML=vs.map(v=>`<div class="an" style="--c:${col(v.pos)}"><b>${esc(v.name)}</b>, ${team(v.pos)[0]}<q>${esc(v.quote)}</q><a href="${esc(v.yt)}" target="_blank" rel="noopener">${esc(v.ep)}, at ${ts(v.ts)}</a></div>`).join('');
 }
 function go(){const i=D.findIndex(t=>'#'+t.id===location.hash);cur=i<0?0:i;sel=0;render()}
+// Easter egg: cheering pulls the rope for a moment but never counts as a vote.
+const QUIPS={l:['Woof. Deterministically.','Heave! Old dogs, proven tricks.','The westie has seen hype cycles before.','We read the PRD. All of it.'],
+ r:['Beep. Torque at 110%.','Pulling at inference speed.','Clanker hears you. Clanker pulls.','Robo-dogs do not get tired.']};
+let bubT,yankT,jumpT,lastQ={};
+// The team you cheer for talks back: a speech bubble over its front-most visible dog, tail pointing at the dog's head.
+function speak(side){
+ const b=$(side==='l'?'bl':'br'),o=$(side==='l'?'br':'bl'),q=QUIPS[side];
+ let i;do{i=Math.floor(Math.random()*q.length)}while(q.length>1&&i===lastQ[side]);lastQ[side]=i;
+ o.classList.remove('on');o.textContent='';b.textContent=q[i];
+ const dog=(side==='l'?['dlab','dwes']:['drb','drf']).map($).find(e=>getComputedStyle(e).display!=='none');
+ const st=$('stage').getBoundingClientRect(),r=dog.getBoundingClientRect(),w=b.offsetWidth;
+ const head=r.left-st.left+(+dog.dataset.ax)*r.width,x=Math.max(w/2+4,Math.min(st.width-w/2-4,head));
+ // Sit above the dog, but rise over any nameplate the bubble would cover; the tail stretches down to the dog.
+ const target=r.top-st.top+r.height*.08;let y=target;
+ $('lane').querySelectorAll('.pod .plate').forEach(pl=>{const q=pl.getBoundingClientRect(),L=q.left-st.left,R=q.right-st.left;if(R>x-w/2-6&&L<x+w/2+6&&q.bottom-st.top>y-b.offsetHeight-6)y=Math.min(y,q.top-st.top-8)});
+ b.style.left=x+'px';b.style.top=y+'px';b.style.setProperty('--tl',Math.max(13,target-y)+'px');
+ b.style.setProperty('--tx',Math.max(14,Math.min(w-14,head-(x-w/2)))+'px');
+ b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
+ clearTimeout(bubT);bubT=setTimeout(()=>b.classList.remove('on'),2600);
+}
+function cheer(side){
+ const e=$(side==='l'?'tt':'tc');e.classList.remove('heave');void e.offsetWidth;e.classList.add('heave');
+ RIB.y=side==='l'?-0.7:0.7;drawRope();clearTimeout(yankT);yankT=setTimeout(()=>{RIB.y=0;drawRope()},380);
+ speak(side);
+ // Then take them to the vote, after a beat to read the bubble. Scroll in script, not with href="#vote": the hash picks the question, so #vote would reset to question 1.
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ clearTimeout(jumpT);jumpT=setTimeout(()=>{
+  $('vote').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});
+  const pk=$('picks');pk.classList.remove('nudge');void pk.offsetWidth;setTimeout(()=>pk.classList.add('nudge'),still?0:450);
+  document.querySelector(`#picks button[data-p="${side==='l'?-2:2}"]`).focus({preventScroll:true});
+ },1300);
+}
+$('cheerl').onclick=()=>cheer('l');$('cheerr').onclick=()=>cheer('r');
 $('rundown').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=D[+b.dataset.i].id};
 $('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=D[cur];store.set('tvc-'+t.id,b.dataset.p);sel=b.dataset.p===''?0:'you';render();sendVote(t,b.dataset.p)};
 loadTotals();new ResizeObserver(drawRope).observe($('stage'));document.querySelectorAll('img.dog').forEach(i=>i.complete||i.addEventListener('load',drawRope));addEventListener('hashchange',go);let rw=innerWidth<700;addEventListener('resize',()=>{if((innerWidth<700)!==rw){rw=!rw;render()}});go();
