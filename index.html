@@ -6,10 +6,16 @@
 <title>Team Trad vs Team Clanker</title>
 <meta name="description" content="Seven debates from The Growth Podcast with Aakash Gupta. Pick your side, then see whether the readers agree with the guests.">
 <meta property="og:title" content="Team Trad vs Team Clanker">
-<meta property="og:description" content="Seven debates from The Growth Podcast with Aakash Gupta. Pick your side, then see whether the readers agree with the guests.">
-<!-- After you publish, add your share image with its full address, e.g.:
-<meta property="og:image" content="https://YOUR-NAME.github.io/trad-vs-clanker/share.png">
-<meta name="twitter:card" content="summary_large_image"> -->
+<meta property="og:description" content="Pick your side on seven debates from The Growth Podcast with Aakash Gupta, then see which guest you think like.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rosemarysimon.github.io/trad-vs-clanker/">
+<meta property="og:image" content="https://rosemarysimon.github.io/trad-vs-clanker/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lab and a westie play tug of war against two robo-dogs while a corgi referee watches">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Team Trad vs Team Clanker">
+<meta name="twitter:image" content="https://rosemarysimon.github.io/trad-vs-clanker/share.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -134,6 +140,8 @@ button.sign{border:0;font:inherit;text-align:left;cursor:pointer;transition:tran
 .card1 .ln{margin:4px 0 10px}
 .card1 .row{font-size:26px;letter-spacing:3px;line-height:1}
 .card1 .kin{margin:10px 0 6px}
+.card1 .tagit{margin:10px 0 0;font-size:14px;color:#5a5852}
+.card1 .contest{margin:12px 0 0;padding-top:10px;border-top:1px solid #e3e0d8;font-size:14px;color:#5a5852}.card1 .contest a{color:var(--onset);font-weight:700}
 .card1 .togo{margin:8px 0 12px;font-size:14px;color:#5a5852}
 .tally{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
 .score .n{font:900 30px/1 "Big Shoulders Display",sans-serif;margin-right:4px}
@@ -291,20 +299,35 @@ function rope(t){
  RIB.g=m;drawRope();
  for(const id of ['tt','tc']){const e=$(id);e.classList.remove('heave');void e.offsetWidth;if((id==='tt')===(m<0))e.classList.add('heave')}
 }
+// Results, tuned by simulating thousands of scorecards so no single title swallows everyone.
+// Mixed cards get a result from WHICH debates went which way, not just the average.
+// The contest line on the finished scorecard hides itself once judging ends.
+const CONTEST=Date.now()<Date.parse('2026-12-09T00:00:00-08:00');
 function persona(ms){
  const n=ms.length,avg=ms.reduce((a,b)=>a+b,0)/n,fe=ms.filter(m=>m===0).length,fT=ms.filter(m=>m===-2).length,fC=ms.filter(m=>m===2).length;
- if(fe>=Math.ceil(n/2))return['Professional Fence-Sitter','⚖️','You weigh both sides, like the corgi ref.'];
+ const tr=ms.filter(m=>m<0).length,cl=ms.filter(m=>m>0).length,P={};D.forEach(t=>P[t.id]=mine(t));
+ // Contrarian: against the guests' side on the debates where the guests clearly lean one way
+ const strong=D.filter(t=>P[t.id]!==null&&Math.abs(AUDIT[t.id].mean)>=0.3),against=strong.filter(t=>P[t.id]*AUDIT[t.id].mean<0);
+ if(fe>=Math.max(2,Math.ceil(n*.55)))return['Professional Fence-Sitter','⚖️','You weigh both sides, like the corgi ref.'];
  if(fT>=2&&fC>=2)return['Chaos Agent','🌀','All in, on both teams.'];
- if(avg<=-1.2)return['Card-Carrying Trad','🐕','You trust the old ways.'];
- if(avg<-0.3)return['Pragmatic Trad','🐕','Traditional, with an open mind.'];
- if(avg>=1.2)return['Card-Carrying Clanker','🤖','You’re ready to let the machines run.'];
- if(avg>0.3)return['Pragmatic Clanker','🤖','AI-forward, with a seatbelt on.'];
- return['Professional Fence-Sitter','⚖️','You weigh both sides, like the corgi ref.'];
+ if(against.length>=3&&against.some(t=>Math.abs(P[t.id])===2))return['Contrarian','🙃','Wherever the guests lean, you pull the other way.'];
+ if(avg<=-1.1)return['Card-Carrying Trad','🐕','You trust the old ways.'];
+ if(avg>=1.1)return['Card-Carrying Clanker','🤖','You’re ready to let the machines run.'];
+ if(tr>=2&&cl>=2&&Math.abs(avg)<0.6){
+  if(P.taste<0&&cl>=3)return['Taste Keeper','🎨','Let the robots do the work. Taste stays human.'];
+  if(P.autonomy<0&&P.prototypes>0)return['Copilot, Not Autopilot','✈️','AI builds with you, never without you.'];
+  return['Swing Voter','🔀','You pick the answer, not the team.'];
+ }
+ if(fe>=3&&Math.abs(avg)<0.3)return['Professional Fence-Sitter','⚖️','You weigh both sides, like the corgi ref.'];
+ return avg<0?['Pragmatic Trad','🐕','Traditional, with an open mind.']:['Pragmatic Clanker','🤖','AI-forward, with a seatbelt on.'];
 }
 function kindred(){
- const sc={};
- D.forEach(t=>{const m=mine(t);if(m===null)return;t.voices.forEach(v=>{sc[v.name]=(sc[v.name]||0)+1-Math.abs(v.pos-m)/4})});
- let best=null;for(const k in sc)if(!best||sc[k]>sc[best])best=k;
+ // Average closeness per shared debate, pulled toward 0.5 by two imaginary middling debates:
+ // a guest who appears often can't win just by appearing, and one lucky match can't win alone.
+ const sc={},n={};
+ D.forEach(t=>{const m=mine(t);if(m===null)return;t.voices.forEach(v=>{sc[v.name]=(sc[v.name]||0)+1-Math.abs(v.pos-m)/4;n[v.name]=(n[v.name]||0)+1})});
+ const fit=k=>(sc[k]+1)/(n[k]+2);
+ let best=null;for(const k in sc)if(!best||fit(k)>fit(best))best=k;
  return best&&best.replace(' or ',' and ');
 }
 function score(){
@@ -317,10 +340,11 @@ function score(){
  if(!ms.length){$('score').innerHTML=`<div class="card0">Pick a spot on any question to start your scorecard.</div>`;return}
  const [title,icon,line]=persona(ms),k=kindred();
  const row=D.map(t=>{const m=mine(t);return m===null?'⬜':m<0?'🟥':m>0?'🟦':'🟪'}).join('');
- $('score').innerHTML=`<div class="card1"><div class="lbl">${left?'Your scorecard so far':'Your scorecard'}</div><div class="ttl disp">${icon} ${esc(title)}</div><p class="ln">${esc(line)}</p><div class="row" aria-label="Your picks, question by question">${row}</div>${k?`<p class="kin">You stand closest to <b>${esc(k)}</b>.</p>`:''}${counts}<p class="togo">${left?left+' question'+(left>1?'s':'')+' to go. Finish all seven for your final title.':'Card complete.'}</p><div class="acts2"><button class="btn solid" type="button" id="share">Share my result</button></div></div>`;
+ $('score').innerHTML=`<div class="card1"><div class="lbl">${left?'Your scorecard so far':'Your scorecard'}</div><div class="ttl disp">${icon} ${esc(title)}</div><p class="ln">${esc(line)}</p><div class="row" aria-label="Your picks, question by question">${row}</div>${k?`<p class="kin">You stand closest to <b>${esc(k)}</b>.</p>`:''}${counts}<p class="togo">${left?left+' question'+(left>1?'s':'')+' to go. Finish all seven for your final title.':'Card complete.'}</p><div class="acts2"><button class="btn solid" type="button" id="share">Share my result</button></div>${k?`<p class="tagit">Posting it? Tag ${esc(k)} and see if they agree.</p>`:''}${!left&&CONTEST?`<p class="contest">This game is an entry in Aakash Gupta’s podcast contest. If you enjoyed it, an upvote on <a href="https://github.com/aakashg/growth-podcast-transcripts/discussions/3" target="_blank" rel="noopener">the entry on GitHub</a> helps a lot (you’ll need a GitHub account). Judging ends Dec 8.</p>`:''}</div>`;
  const s=$('share');s.onclick=async()=>{
   const url=location.protocol==='https:'&&!/claude/.test(location.hostname)?location.href.split('#')[0]:'';
-  const text=`I’m a ${title} ${icon} on Team Trad vs Team Clanker\n${row}\n${k?'I stand closest to '+k+'. ':''}Where do you stand?`;
+  // Lead with the guest match: it's the most personal line, and the guests have audiences of their own.
+  const text=(k?`On AI, I think most like ${k} 🎙️\n`:'')+`I got ${title} ${icon} on Team Trad vs Team Clanker\n${row}\n${k?'Which Growth Podcast guest do you think like?':'Where do you stand?'}`;
   try{if(navigator.share&&url){await navigator.share({title:'Team Trad vs Team Clanker',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+(url?'\n'+url:''));s.textContent='Copied, ready to paste'}catch(e){s.textContent='Copying isn’t allowed here'}};
 }
