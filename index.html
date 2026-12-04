@@ -158,6 +158,12 @@ button.sign{border:0;font:inherit;text-align:left;cursor:pointer;transition:tran
 .an q{display:block;margin:4px 0 6px}.an a{color:var(--mute);font-size:14px}
 footer{color:var(--mute);font-size:14px;padding:28px 0 48px;border-top:1px solid var(--rule);margin-top:34px}
 footer p{max-width:74ch}footer a{color:inherit}
+.about summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:700;color:var(--ink);list-style:none;text-decoration:underline;text-underline-offset:3px}
+.about summary::-webkit-details-marker{display:none}
+.about summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.about[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.about summary:hover{text-decoration-thickness:2px}
+@media(prefers-reduced-motion:reduce){.about summary::after{transition:none}}
 @media(max-width:700px){.chyron{grid-template-columns:1fr}.said{border-left:0;border-top:8px solid var(--c)}
  .stage{height:330px}.lane{left:104px;right:104px}.pod{width:54px}.pod .plate{font-size:13px;padding:5px 4px 4px;max-width:96px}.spot{width:100px}
  .dog.lab,.dog.rb{display:none}.dog.westie{left:0;width:118px}.dog.rf{right:0;width:84px}.ref img{width:62px}.sign{max-width:38%}}
@@ -203,9 +209,12 @@ footer p{max-width:74ch}footer a{color:inherit}
 <div class="ends bot">Team Clanker</div>
 </section>
 <footer class="in">
+<details class="about">
+<summary>About this game</summary>
 <p>Quotes come from <a href="https://www.news.aakashg.com/s/product-growth-podcast" target="_blank" rel="noopener">The Growth Podcast with Aakash Gupta</a>, using the transcripts he published on <a href="https://github.com/aakashg/growth-podcast-transcripts">GitHub</a>. Every quote matches its transcript word for word, but the transcripts are machine-generated, so check the audio before quoting anyone publicly.</p>
 <p>How guests were placed, and what an audit of every episode found: <a href="https://claude.ai/artifact/8nboV1zJmybQqUos8Sopg9">methods note</a>. The Guests ribbon and the “ends of the rope” count use all 129 guest positions found across the 166 transcripts; the podiums show a selection of quotes.</p>
 <p>Reader votes are anonymous: each browser gets a random ID so it can change its own vote, and nothing else about you is stored. “Trad” is the more traditional answer to each question and “clanker” the more AI-forward one. That’s a joke label, not a verdict on anyone. Podium placement is an editorial reading of the quoted passage, not the guest’s full view, and the ribbon sits at the guests’ average. In the OpenAI and Figma design episode, the transcript labels the two guests only as “Guest” and “Guest 2”; matching the video identified them as Ed Bayes and Gui Seiz.</p>
+</details>
 </footer>
 <script>
 {
