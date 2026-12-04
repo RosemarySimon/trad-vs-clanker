@@ -213,7 +213,7 @@ footer p{max-width:74ch}footer a{color:inherit}
 <summary>About this game</summary>
 <p>Quotes come from <a href="https://www.news.aakashg.com/s/product-growth-podcast" target="_blank" rel="noopener">The Growth Podcast with Aakash Gupta</a>, using the transcripts he published on <a href="https://github.com/aakashg/growth-podcast-transcripts">GitHub</a>. Every quote matches its transcript word for word, but the transcripts are machine-generated, so check the audio before quoting anyone publicly.</p>
 <p>How guests were placed, and what an audit of every episode found: <a href="https://claude.ai/artifact/8nboV1zJmybQqUos8Sopg9">methods note</a>. The Guests ribbon and the “ends of the rope” count use all 129 guest positions found across the 166 transcripts; the podiums show a selection of quotes.</p>
-<p>Reader votes are anonymous: each browser gets a random ID so it can change its own vote, and nothing else about you is stored. “Trad” is the more traditional answer to each question and “clanker” the more AI-forward one. That’s a joke label, not a verdict on anyone. Podium placement is an editorial reading of the quoted passage, not the guest’s full view, and the ribbon sits at the guests’ average. In the OpenAI and Figma design episode, the transcript labels the two guests only as “Guest” and “Guest 2”; matching the video identified them as Ed Bayes and Gui Seiz.</p>
+<p>Reader votes are anonymous: each browser gets a random ID so it can change its own vote, and nothing else about you is stored. “Trad” is the more traditional answer to each question and “clanker” the more AI-forward one. That’s a joke label, not a verdict on anyone. Podium placement is an editorial reading of the quoted passage, not the guest’s full view, and the ribbon sits at the guests’ average. In the OpenAI and Figma design episode, the transcript labels the two guests only as “Guest” and “Guest 2”; matching the video identified them as Ed Bayes and Gui Seiz. Guest titles are as introduced on their episode, so some may have changed since.</p>
 </details>
 </footer>
 <script>
@@ -251,11 +251,15 @@ async function sendVote(t,p){
  try{await rpc('cast_vote',{q:t.id,p:p===''?null:+p,voter:voterId()});liveErr=false}catch(e){liveErr=true}
  loadTotals();
 }
+// Below this many votes on a question, show counts instead of percentages: a few votes swing a percentage by 20 points.
+const EARLY=30;
 function polar(t,x){
  const A=AUDIT[t.id],g=A.n,ge=A.ends,gp=Math.round(ge/g*100);
  let h=`<b>Who’s at the ends of the rope?</b> Guests: ${ge} of ${g} (${gp}%) across every episode, not just the ones on stage.`;
  if(x&&+x.votes&&x.full_trad!==undefined){const n=+x.votes,rp=Math.round((+x.full_trad+ +x.full_clanker)/n*100);
-  const verdict=n<10?'Too few votes to call yet.':rp>gp+10?'The readers are more polarized than the guests on this one.':rp<gp-10?'The readers are less polarized than the guests on this one.':'Readers and guests are about equally split.';
+  const ends=+x.full_trad+ +x.full_clanker;
+  if(n<EARLY){h+=` Readers so far: ${ends} of ${n} picked Full trad or Full clanker. Too early to compare.`;$('polar').innerHTML=h;return}
+  const verdict=rp>gp+10?'The readers are more polarized than the guests on this one.':rp<gp-10?'The readers are less polarized than the guests on this one.':'Readers and guests are about equally split.';
   h+=` Readers: ${rp}% picked Full trad or Full clanker. ${verdict}`}
  else if(LIVE)h+=' Vote to see whether the readers polarize more than the guests.';
  $('polar').innerHTML=h;
@@ -267,7 +271,11 @@ function crowd(t){
  if(liveErr&&!x){el.textContent='Live votes can’t load right now. Your pick is saved on this device and will count once they’re back.';rr.hidden=true;return}
  if(!x||!+x.votes){el.innerHTML='<b>No reader votes yet.</b> Yours will be the first.';rr.hidden=true;return}
  const n=+x.votes,pc=k=>Math.round(+x[k]/n*100);
- el.innerHTML=`<b>Readers so far:</b> ${pc('trad')}% trad, ${pc('clanker')}% clanker, ${pc('fence')}% on the fence (${n.toLocaleString()} vote${n>1?'s':''}).`;
+ if(n<EARLY){
+  const tr=+x.trad,cl=+x.clanker,fe=+x.fence,gap=Math.abs(tr-cl);
+  const call=gap<=2||gap/n<0.2?'Too close to call.':`Team ${tr>cl?'Trad':'Clanker'} is ahead, but it’s early.`;
+  el.innerHTML=`<b>Readers so far:</b> ${tr} trad, ${cl} clanker, ${fe} on the fence. ${call}`;
+ }else el.innerHTML=`<b>Readers so far:</b> ${pc('trad')}% trad, ${pc('clanker')}% clanker, ${pc('fence')}% on the fence (${n.toLocaleString()} votes).`;
  rr.hidden=false;RIB.r=+x.avg_pos;drawRope();
 }
 setInterval(()=>{if(document.visibilityState==='visible')loadTotals()},30000);
@@ -310,6 +318,16 @@ function rope(t){
 }
 // Results, tuned by simulating thousands of scorecards so no single title swallows everyone.
 // Mixed cards get a result from WHICH debates went which way, not just the average.
+// Who each guest is, as introduced on their episode, so a guest match means something to people who don't know the show
+const ROLE={'Abishek Viswanathan':'former CPO of Qualtrics and Apollo.io','Alex Danilowicz':'CEO of Magic Patterns','Aman Khan':'AI PM at Arize',
+ 'Ankur Goyal':'founder and CEO of Braintrust','Claire Vo':'creator of ChatPRD and 3x CPO','Colin Matthews':'writer of Tech for Product',
+ 'Dan Olsen':'author of The Lean Product Playbook','Dave Killeen':'Field CPO at Pendo','Ed Bayes':'design lead for Codex at OpenAI',
+ 'Eric Simons (Bolt CEO)':'CEO of Bolt','Gabor Meyer':'PM at Google','Gui Seiz':'AI design lead at Figma','Hamel Husain':'AI evals expert',
+ 'Hannah Stulberg':'PM at DoorDash','Jack Hirsch':'VP of PM & AI at Okta','Jacob Bank':'CEO of Relay.app','Jan Oberhauser':'CEO of n8n',
+ 'Jeremy Epling':'CPO of Vanta','Julie Zhuo':'former VP of Product Design at Facebook','Marily Nika':'AI PM at Google','Meng To':'founder of Design+Code',
+ 'Pawel Huryn':'writer of The Product Compass','Ravi Mehta':'former CPO of Tinder','Satish Mummareddy':'PM at Yahoo, Yelp and Meta',
+ 'Shravan Tickoo':'PM leader, formerly at Byju’s','Shreya Shankar':'AI evals expert','Wade Foster':'CEO of Zapier'};
+const bare=k=>k.replace(/\s*\(.*\)/,'');
 // The contest line on the finished scorecard hides itself once judging ends.
 const CONTEST=Date.now()<Date.parse('2026-12-09T00:00:00-08:00');
 function persona(ms){
@@ -323,19 +341,23 @@ function persona(ms){
  if(avg<=-1.1)return['Card-Carrying Trad','🐕','You trust the old ways.'];
  if(avg>=1.1)return['Card-Carrying Clanker','🤖','You’re ready to let the machines run.'];
  if(tr>=2&&cl>=2&&Math.abs(avg)<0.6){
-  if(P.taste<0&&cl>=3)return['Taste Keeper','🎨','Let the robots do the work. Taste stays human.'];
-  if(P.autonomy<0&&P.prototypes>0)return['Copilot, Not Autopilot','✈️','AI builds with you, never without you.'];
+  // Mixed cards: what you'd hand to AI (running things, checking things) vs how you see the PM job (PRDs, code, prototypes, the role)
+  const g=k=>P[k]||0,role=['prds','code','prototypes','pm-role'],roleC=role.filter(k=>g(k)>0).length,roleT=role.filter(k=>g(k)<0).length;
+  if(g('autonomy')<0&&roleC>=2)return['Copilot, Not Autopilot','✈️','AI changes the job, but it doesn’t fly solo.'];
+  if(g('taste')<0&&roleC>=3)return['Taste Keeper','🎨','Let the robots do the work. Taste stays human.'];
+  if(g('autonomy')>0&&roleT>=2)return['PM Loyalist','📋','Let the AI run. PMs are here to stay.'];
+  if(g('evals')>0&&g('autonomy')<=0)return['Eval Hawk','🦅','Trust the AI, but check its work.'];
   return['Swing Voter','🔀','You pick the answer, not the team.'];
  }
  if(fe>=3&&Math.abs(avg)<0.3)return['Professional Fence-Sitter','⚖️','You weigh both sides, like the corgi ref.'];
  return avg<0?['Pragmatic Trad','🐕','Traditional, with an open mind.']:['Pragmatic Clanker','🤖','AI-forward, with a seatbelt on.'];
 }
 function kindred(){
- // Average closeness per shared debate, pulled toward 0.5 by two imaginary middling debates:
+ // Average closeness per shared debate, pulled toward 0.5 by one imaginary middling debate:
  // a guest who appears often can't win just by appearing, and one lucky match can't win alone.
  const sc={},n={};
  D.forEach(t=>{const m=mine(t);if(m===null)return;t.voices.forEach(v=>{sc[v.name]=(sc[v.name]||0)+1-Math.abs(v.pos-m)/4;n[v.name]=(n[v.name]||0)+1})});
- const fit=k=>(sc[k]+1)/(n[k]+2);
+ const fit=k=>(sc[k]+0.5)/(n[k]+1);
  let best=null;for(const k in sc)if(!best||fit(k)>fit(best))best=k;
  return best&&best.replace(' or ',' and ');
 }
@@ -349,11 +371,11 @@ function score(){
  if(!ms.length){$('score').innerHTML=`<div class="card0">Pick a spot on any question to start your scorecard.</div>`;return}
  const [title,icon,line]=persona(ms),k=kindred();
  const row=D.map(t=>{const m=mine(t);return m===null?'⬜':m<0?'🟥':m>0?'🟦':'🟪'}).join('');
- $('score').innerHTML=`<div class="card1"><div class="lbl">${left?'Your scorecard so far':'Your scorecard'}</div><div class="ttl disp">${icon} ${esc(title)}</div><p class="ln">${esc(line)}</p><div class="row" aria-label="Your picks, question by question">${row}</div>${k?`<p class="kin">You stand closest to <b>${esc(k)}</b>.</p>`:''}${counts}<p class="togo">${left?left+' question'+(left>1?'s':'')+' to go. Finish all seven for your final title.':'Card complete.'}</p><div class="acts2"><button class="btn solid" type="button" id="share">Share my result</button></div>${k?`<p class="tagit">Posting it? Tag ${esc(k)} and see if they agree.</p>`:''}${!left&&CONTEST?`<p class="contest">This game is an entry in Aakash Gupta’s podcast contest. If you enjoyed it, an upvote on <a href="https://github.com/aakashg/growth-podcast-transcripts/discussions/3" target="_blank" rel="noopener">the entry on GitHub</a> helps a lot (you’ll need a GitHub account). Judging ends Dec 8.</p>`:''}</div>`;
+ $('score').innerHTML=`<div class="card1"><div class="lbl">${left?'Your scorecard so far':'Your scorecard'}</div><div class="ttl disp">${icon} ${esc(title)}</div><p class="ln">${esc(line)}</p><div class="row" aria-label="Your picks, question by question">${row}</div>${k?`<p class="kin">You stand closest to <b>${esc(bare(k))}</b>${ROLE[k]?', '+esc(ROLE[k]):''}.</p>`:''}${counts}<p class="togo">${left?left+' question'+(left>1?'s':'')+' to go. Finish all seven for your final title.':'Card complete.'}</p><div class="acts2"><button class="btn solid" type="button" id="share">Share my result</button></div>${k?`<p class="tagit">Posting it? Tag ${esc(bare(k))} and see if they agree.</p>`:''}${!left&&CONTEST?`<p class="contest">This game is an entry in Aakash Gupta’s podcast contest. If you enjoyed it, an upvote on <a href="https://github.com/aakashg/growth-podcast-transcripts/discussions/3" target="_blank" rel="noopener">the entry on GitHub</a> helps a lot (you’ll need a GitHub account). Judging ends Dec 8.</p>`:''}</div>`;
  const s=$('share');s.onclick=async()=>{
   const url=location.protocol==='https:'&&!/claude/.test(location.hostname)?location.href.split('#')[0]:'';
   // Lead with the guest match: it's the most personal line, and the guests have audiences of their own.
-  const text=(k?`On AI, I think most like ${k} 🎙️\n`:'')+`I got ${title} ${icon} on Team Trad vs Team Clanker\n${row}\n${k?'Which Growth Podcast guest do you think like?':'Where do you stand?'}`;
+  const text=(k?`On AI, I think most like ${bare(k)}${ROLE[k]?' ('+ROLE[k]+')':''} 🎙️\n`:'')+`I got ${title} ${icon} on Team Trad vs Team Clanker\n${row}\n${k?'Which Growth Podcast guest do you think like?':'Where do you stand?'}`;
   try{if(navigator.share&&url){await navigator.share({title:'Team Trad vs Team Clanker',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+(url?'\n'+url:''));s.textContent='Copied, ready to paste'}catch(e){s.textContent='Copying isn’t allowed here'}};
 }
